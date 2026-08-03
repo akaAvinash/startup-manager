@@ -1,0 +1,61 @@
+# Startup Manager configuration - starter template
+# ---------------------------------
+# health_check: runs first, always logs its results; only blocks app launches
+#               if block_on_failure is true AND a threshold is breached.
+#               notify_on_warning shows a Windows toast when a threshold is
+#               breached, in addition to the log entry.
+# apps: each entry needs "command" (must be on PATH, or a full path). mode is
+#       "sequential" (one at a time, in file order, waiting delay_after
+#       seconds between each) or "parallel" (all launched together as one
+#       batch, after the sequential group finishes). An entry can also use
+#       "type: browser" with a "urls" list instead of "command" to open a set
+#       of sites in your default browser.
+#
+# Replace the example apps below with your own - see USAGE.md for the full
+# reference.
+
+health_check:
+  enabled: true
+  block_on_failure: false
+  notify_on_warning: true
+  thresholds:
+    cpu_percent_max: 90
+    memory_percent_max: 90
+    disk_percent_max: 90
+    disk_path: "C:\\"
+    battery_percent_min: 20
+    check_network: true
+    network_host: "8.8.8.8"
+    network_port: 53
+
+apps:
+  # Sequential example: launches first, waits 2s, then the parallel batch goes.
+  - name: "Notepad"
+    enabled: true
+    mode: sequential
+    command: "notepad.exe"
+    args: []
+    delay_after: 2
+
+  # Parallel examples: all fire together, right after the sequential group.
+  - name: "Calculator"
+    enabled: true
+    mode: parallel
+    command: "calc.exe"
+    args: []
+
+  - name: "File Explorer"
+    enabled: false
+    mode: parallel
+    command: "explorer.exe"
+    args: []
+
+  # Browser favorites: opens each URL as a tab in your default browser.
+  # Replace these with your own sites.
+  - name: "Browser Favorites"
+    enabled: true
+    mode: parallel
+    type: browser
+    urls:
+      - "https://github.com"
+      - "https://www.google.com"

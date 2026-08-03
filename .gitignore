@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+build/
+dist/
+logs/
+installer/dist_installer/
+*.spec
+.venv/
+
+# Personal config - contains real machine paths (usernames, custom install
+# locations). Only config/apps.template.yaml (generic) should ever be tracked.
+config/apps.yaml
